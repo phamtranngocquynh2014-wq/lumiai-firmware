@@ -17,13 +17,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set target & Build
+      - name: Set target, Build & Merge bin
+        shell: bash
         run: |
+          source "$IDF_PATH/export.sh"
           idf.py set-target esp32s3
           idf.py build
-
-      - name: Merge binary for 0x0 flashing
-        run: |
           idf.py merge-bin -o LumiAI_ESP32S3_N16R8_0x0.bin
 
       - name: Upload Firmware Artifact
@@ -31,3 +30,4 @@ jobs:
         with:
           name: LumiAI_ESP32S3_N16R8_Firmware
           path: LumiAI_ESP32S3_N16R8_0x0.bin
+          if-no-files-found: error
