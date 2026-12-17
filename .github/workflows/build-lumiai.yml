@@ -29,5 +29,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LumiAI_ESP32S3_N16R8_Firmware
-          path: LumiAI_ESP32S3_N16R8_0x0.bin
+          path: build/LumiAI_ESP32S3_N16R8_0x0.bin
           if-no-files-found: error
