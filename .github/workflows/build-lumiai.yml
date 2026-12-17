@@ -1,0 +1,33 @@
+name: Build LumiAI ESP32-S3 Firmware
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    name: Build LumiAI ESP32-S3 N16R8 (0x0 merged bin)
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set target & Build
+        run: |
+          idf.py set-target esp32s3
+          idf.py build
+
+      - name: Merge binary for 0x0 flashing
+        run: |
+          idf.py merge-bin -o LumiAI_ESP32S3_N16R8_0x0.bin
+
+      - name: Upload Firmware Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LumiAI_ESP32S3_N16R8_Firmware
+          path: LumiAI_ESP32S3_N16R8_0x0.bin
